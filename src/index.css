@@ -19,20 +19,20 @@
 /* light theme: same layout, inverted palette. The 3D stage swaps its lime glow for blue in code (lib/palette.js); the brass rings stay brass */
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #fffaf0;
-  --fg: #1d1510;
-  --bg-rgb: 255, 250, 240;
-  --fg-rgb: 29, 21, 16;
-  --surface: #f7ebd4;
-  --muted: #6f6254;
-  --accent: #e0560c;
-  --accent-rgb: 224, 86, 12;
+  --bg: #eef4fc;
+  --fg: #0f1b2d;
+  --bg-rgb: 238, 244, 252;
+  --fg-rgb: 15, 27, 45;
+  --surface: #e0eaf7;
+  --muted: #566174;
+  --accent: #2563c9;
+  --accent-rgb: 37, 99, 201;
   --on-accent: #fff;
 }
-/* sunlight: a soft warm glow from the top-right corner of the page */
+/* daylight: a pale sky that fades to white at the bottom, with a soft haze of light up in the corner */
 :root[data-theme='light'] body::before {
   content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(60vmax 50vmax at 100% 0%, rgba(255, 214, 120, .55), rgba(255, 214, 120, 0) 70%), radial-gradient(50vmax 40vmax at 0% 100%, rgba(255, 190, 150, .25), rgba(255, 190, 150, 0) 70%);
+  background: radial-gradient(55vmax 40vmax at 85% -5%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%), linear-gradient(180deg, #cfe2f8 0%, #e6f0fb 45%, #f8fbff 100%);
 }
 :root[data-theme='light'] ::selection { color: #fff; }
 body, .section, .skill-card { transition: background-color .4s, color .4s; }

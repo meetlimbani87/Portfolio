@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 
-// Theme awareness for the 3D stage: light mode swaps the glowing lime for sun orange (the brass rings stay brass).
+// Theme awareness for the 3D stage: light mode swaps the glowing lime for blue (the brass rings stay brass).
 
 const root = typeof document !== 'undefined' ? document.documentElement : null
 const subscribe = (cb) => {
@@ -15,7 +15,7 @@ export const useIsLight = () => useSyncExternalStore(subscribe, snapshot, () => 
 
 
 export const ACCENT_DARK = '#c6ff3d'
-export const ACCENT_LIGHT = '#e0560c'
+export const ACCENT_LIGHT = '#2563c9'
 
 // Colours for the glowing parts, per theme. The glow textures are white, so the material colour carries the tint:
 //   plain  - for things with no texture (cube edges, glow strips)
@@ -32,6 +32,6 @@ const LIGHT = make(ACCENT_LIGHT, false)
 export const accentFor = (light) => (light ? LIGHT : DARK)
 
 // light-mode colours for the neutral scenery
-export const LIGHT_ORBIT = '#e9a35f' // orbit lines: warm amber
+export const LIGHT_ORBIT = '#6f9be0' // orbit lines: soft blue
 export const LIGHT_SHELL = '#2a2a33' // the wire sphere stays a neutral line (it is very faint)
 export const LIGHT_DUST = '#55555f'

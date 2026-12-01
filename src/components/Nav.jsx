@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { getLenis } from '../lib/smoothScroll'
@@ -15,37 +14,26 @@ export default function Nav({ ready }) {
   const wash = useRef(null)
   const busy = useRef(false)
 
-  // The new theme is revealed through a circle growing out of the button (View Transitions), with a faint glow riding the edge:
-  // warm for sunrise, cool for night. Browsers without View Transitions just switch.
+  // The theme flips at once (so the 3D rings never pause); colours ease over ~0.7s, and a faint ring of light spreads from the button.
   const toggleTheme = (e) => {
     if (busy.current) return
     const next = theme === 'dark' ? 'light' : 'dark'
-    const apply = () => {
-      document.documentElement.dataset.theme = next
-      try { localStorage.setItem('theme', next) } catch { /* private mode */ }
-      setTheme(next)
-    }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!document.startViewTransition || reduce) return apply()
+    const root = document.documentElement
+    root.classList.add('theme-fade')
+    root.dataset.theme = next
+    try { localStorage.setItem('theme', next) } catch { /* private mode */ }
+    setTheme(next)
+    busy.current = true
+    setTimeout(() => { root.classList.remove('theme-fade'); busy.current = false }, 800)
+    const el = wash.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const r = e.currentTarget.getBoundingClientRect()
     const x = r.left + r.width / 2, y = r.top + r.height / 2
     const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40
-    busy.current = true
-    const vt = document.startViewTransition(() => flushSync(apply))
-    vt.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
-        { duration: 1100, easing: 'cubic-bezier(.45,.05,.2,1)', pseudoElement: '::view-transition-new(root)' },
-      )
-      const el = wash.current
-      if (el) {
-        el.className = `theme-wash is-${next}`
-        gsap.fromTo(el, { display: 'block', opacity: 0.9, clipPath: `circle(0px at ${x}px ${y}px)` },
-          { clipPath: `circle(${reach * 1.1}px at ${x}px ${y}px)`, opacity: 0, duration: 1.3, ease: 'power2.out', onComplete: () => gsap.set(el, { display: 'none' }) })
-        el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`)
-      }
-    })
-    vt.finished.finally(() => { busy.current = false })
+    el.className = `theme-wash is-${next}`
+    el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`)
+    gsap.fromTo(el, { display: 'block', opacity: 1, clipPath: `circle(0px at ${x}px ${y}px)` },
+      { clipPath: `circle(${reach}px at ${x}px ${y}px)`, opacity: 0, duration: 1.2, ease: 'power2.out', onComplete: () => gsap.set(el, { display: 'none' }) })
   }
 
   // nav joins the intro after the hero text

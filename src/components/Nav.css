@@ -38,14 +38,13 @@
 .theme-toggle:hover .orb { transform: scale(1.1); }
 :root[data-theme='light'] .theme-toggle:hover .orb-moon { transform: translateY(-14px) scale(.4); }
 
-/* the faint glow that rides the edge of the reveal */
+/* a faint ring of light that spreads out from the button while the colours ease over */
 .theme-wash { display: none; position: fixed; inset: 0; z-index: 400; pointer-events: none; }
-.theme-wash.is-light { background: radial-gradient(circle at var(--x) var(--y), rgba(255,226,150,0) 55%, rgba(255,214,120,.22) 100%); }
-.theme-wash.is-dark { background: radial-gradient(circle at var(--x) var(--y), rgba(70,90,170,0) 55%, rgba(70,90,170,.2) 100%); }
-/* the old and new pages are cross-masked by the clip animation, so no default fade */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
+.theme-wash.is-light { background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0) 60%, rgba(255,255,255,.55) 100%); }
+.theme-wash.is-dark { background: radial-gradient(circle at var(--x) var(--y), rgba(70,90,170,0) 60%, rgba(70,90,170,.22) 100%); }
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .7s ease, color .7s ease, border-color .7s ease, fill .7s ease, stroke .7s ease !important;
+}
 
 .nav-toggle, .side-nav, .side-backdrop { display: none; }
 
