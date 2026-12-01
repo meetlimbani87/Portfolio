@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { getLenis } from '../lib/smoothScroll'
@@ -24,16 +25,18 @@ export default function Nav({ ready }) {
     try { localStorage.setItem('theme', next) } catch { /* private mode */ }
     setTheme(next)
     busy.current = true
-    setTimeout(() => { root.classList.remove('theme-fade'); busy.current = false }, 800)
+    setTimeout(() => { root.classList.remove('theme-fade'); busy.current = false }, 1000)
     const el = wash.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const r = e.currentTarget.getBoundingClientRect()
     const x = r.left + r.width / 2, y = r.top + r.height / 2
-    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40
-    el.className = `theme-wash is-${next}`
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 80
+    // the old background stays on a layer behind the 3D stage and has a hole that grows out of the button, so the new one "comes from" it
+    if (document.body.firstChild !== el) document.body.prepend(el) // first in the body = painted under the 3D stage
+    el.className = `theme-wash was-${theme}`
     el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`)
-    gsap.fromTo(el, { display: 'block', opacity: 1, clipPath: `circle(0px at ${x}px ${y}px)` },
-      { clipPath: `circle(${reach}px at ${x}px ${y}px)`, opacity: 0, duration: 1.2, ease: 'power2.out', onComplete: () => gsap.set(el, { display: 'none' }) })
+    gsap.fromTo(el, { display: 'block', '--r': '0px' },
+      { '--r': `${reach}px`, duration: 1.3, ease: 'power2.inOut', onComplete: () => gsap.set(el, { display: 'none' }) })
   }
 
   // nav joins the intro after the hero text
@@ -101,6 +104,8 @@ export default function Nav({ ready }) {
   }
 
   return (
+    <>
+    {createPortal(<div className="theme-wash" ref={wash} aria-hidden="true" />, document.body)}
     <header className={`nav${open ? ' is-open' : ''}`}>
       <a href="#top" className="nav-logo" data-magnetic onClick={() => setOpen(false)}>ML.</a>
       <nav className="nav-desktop" aria-label="Primary">
@@ -124,7 +129,6 @@ export default function Nav({ ready }) {
       </button>
       </div>
       <div className="nav-progress" ref={bar} />
-      <div className="theme-wash" ref={wash} aria-hidden="true"></div>
 
       <div className="side-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className="side-nav" id="side-nav" aria-hidden={!open} inert={!open}>
@@ -139,5 +143,6 @@ export default function Nav({ ready }) {
         <a className="side-mail" href="mailto:meetlimbani87@gmail.com">meetlimbani87@gmail.com</a>
       </aside>
     </header>
+    </>
   )
 }

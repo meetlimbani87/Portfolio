@@ -38,12 +38,16 @@
 .theme-toggle:hover .orb { transform: scale(1.1); }
 :root[data-theme='light'] .theme-toggle:hover .orb-moon { transform: translateY(-14px) scale(.4); }
 
-/* a faint ring of light that spreads out from the button while the colours ease over */
-.theme-wash { display: none; position: fixed; inset: 0; z-index: 400; pointer-events: none; }
-.theme-wash.is-light { background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0) 60%, rgba(255,255,255,.55) 100%); }
-.theme-wash.is-dark { background: radial-gradient(circle at var(--x) var(--y), rgba(70,90,170,0) 60%, rgba(70,90,170,.22) 100%); }
+/* the old background, kept on a layer under the 3D stage; a hole grows out of the toggle and lets the new one show through */
+.theme-wash {
+  display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; --r: 0px;
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 70px));
+  mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 70px));
+}
+.theme-wash.was-dark { background: #0a0a0c; }
+.theme-wash.was-light { background: linear-gradient(180deg, #cfe2f8 0%, #e6f0fb 45%, #f8fbff 100%); }
 html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
-  transition: background-color .7s ease, color .7s ease, border-color .7s ease, fill .7s ease, stroke .7s ease !important;
+  transition: background-color .9s ease, color .9s ease, border-color .9s ease, fill .9s ease, stroke .9s ease !important;
 }
 
 .nav-toggle, .side-nav, .side-backdrop { display: none; }
