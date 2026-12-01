@@ -11,27 +11,48 @@
 // The write-ups come from the live sites and from reading each project's code.
 export const PROJECTS = [
   {
-    title: 'Meridian Estates',
-    tag: 'Next.js · Luxury real estate',
-    desc: 'A showcase site for a luxury villa brand: premium residences and bespoke interior furnishing, presented as works of architecture.',
+    title: 'InstaSales AI',
+    tag: 'AI · Instagram sales assistant',
+    desc: 'An AI sales assistant for Instagram DMs: it answers routine questions from your real catalogue, hands important chats to a person, and keeps every lead in one pipeline.',
     summary: [
-      'A single-page site for a luxury architecture and real-estate brand, presenting each villa as a piece of architecture rather than a listing: big imagery, slow motion, lots of space.',
+      'An AI sales assistant for businesses that sell over Instagram DMs. It answers routine questions from the shop’s real product catalogue, spots the customers ready to buy, and hands the important chats to the team with a summary, so every lead ends up in one organised pipeline.',
     ],
     highlights: [
-      'Scroll-scrubbed video hero: one 11 MB video replaced 600 frames (143 MB)',
-      'GSAP ScrollTrigger and Lenis smooth scrolling, with a loading screen',
-      'Custom cursor that changes colour with each section',
+      'Quotes only prices the owner approves; discounts, bulk orders and complaints go to a person',
+      'Every AI reply is checked on the server, capped at 12 per chat per hour',
+      'Tokens encrypted at rest (AES-256-GCM); webhooks verified with HMAC SHA-256',
     ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'Lenis'],
-    live: 'https://meridian-project-ruby.vercel.app',
-    repo: 'https://github.com/meetlimbani87/Meridian-Project',
+    stack: ['AI assistant', 'Instagram', 'Web dashboard'],
+    live: 'https://ig-sales-assistant.vercel.app',
+    repo: null, // private repository
     images: [
-      '/projects/meridian/villa-aurea.jpg',
-      '/projects/meridian/casa-marbella.jpg',
-      '/projects/meridian/the-olive-estate.jpg',
-      '/projects/meridian/smart-sanctuary.jpg',
-      '/projects/meridian/villa-solstice.jpg',
-      '/projects/meridian/botanical-pavilion.jpg',
+      '/projects/instasales-ai/home.jpg',
+      '/projects/instasales-ai/features.jpg',
+      '/projects/instasales-ai/how-it-works.jpg',
+      '/projects/instasales-ai/safety.jpg',
+    ], // the public landing page (its chats are the site's own demo data), not the logged-in dashboard
+  },
+  {
+    title: 'Expert HairArts',
+    tag: 'Next.js · Full-stack · Hair atelier',
+    desc: 'Live with 300+ users: website and booking for a hair atelier in Ahmedabad: services, festive offers, a product shelf, a gallery and appointment requests, with a full backend and admin panel.',
+    summary: [
+      'Website and booking system for an established hair atelier in Ahmedabad, live with 300+ users: an honest price menu, offers, a gallery, and a six-step booking flow, backed by its own API and an admin panel for the salon.',
+    ],
+    highlights: [
+      'Booking wizard with per-stylist schedules and a server-side conflict check',
+      'Admin panel: appointments, customers, staff, services, gallery',
+      'Reminder and review-request emails sent by a background scheduler',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Express', 'Drizzle ORM', 'PostgreSQL', 'Cloudinary'],
+    badges: ['Shipped', '300+ live users', 'AI-augmented delivery'],
+    live: 'https://expert-hair-arts.vercel.app',
+    repo: null, // private repository
+    images: [
+      '/projects/expert-hairarts/home.jpg',
+      '/projects/expert-hairarts/services.jpg',
+      '/projects/expert-hairarts/booking.jpg',
+      '/projects/expert-hairarts/combos.jpg',
     ],
   },
   {
@@ -61,29 +82,6 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'Expert HairArts',
-    tag: 'Next.js · Full-stack · Hair atelier',
-    desc: 'Live with 300+ users: website and booking for a hair atelier in Ahmedabad: services, festive offers, a product shelf, a gallery and appointment requests, with a full backend and admin panel.',
-    summary: [
-      'Website and booking system for an established hair atelier in Ahmedabad, live with 300+ users: an honest price menu, offers, a gallery, and a six-step booking flow, backed by its own API and an admin panel for the salon.',
-    ],
-    highlights: [
-      'Booking wizard with per-stylist schedules and a server-side conflict check',
-      'Admin panel: appointments, customers, staff, services, gallery',
-      'Reminder and review-request emails sent by a background scheduler',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Express', 'Drizzle ORM', 'PostgreSQL', 'Cloudinary'],
-    badges: ['Shipped', '300+ live users', 'AI-augmented delivery'],
-    live: 'https://expert-hair-arts.vercel.app',
-    repo: null, // private repository
-    images: [
-      '/projects/expert-hairarts/home.jpg',
-      '/projects/expert-hairarts/services.jpg',
-      '/projects/expert-hairarts/booking.jpg',
-      '/projects/expert-hairarts/combos.jpg',
-    ],
-  },
-  {
     title: 'VehicleInsure',
     tag: 'React · TypeScript · 7th-sem group project',
     desc: 'Vehicle insurance web app: apply, manage and claim from one dashboard, with real-time policy tracking.',
@@ -105,26 +103,28 @@ export const PROJECTS = [
     ],
   },
   {
-    title: 'InstaSales AI',
-    tag: 'AI · Instagram sales assistant',
-    desc: 'An AI sales assistant for Instagram DMs: it answers routine questions from your real catalogue, hands important chats to a person, and keeps every lead in one pipeline.',
+    title: 'Meridian Estates',
+    tag: 'Next.js · Luxury real estate',
+    desc: 'A showcase site for a luxury villa brand: premium residences and bespoke interior furnishing, presented as works of architecture.',
     summary: [
-      'An AI sales assistant for businesses that sell over Instagram DMs. It answers routine questions from the shop’s real product catalogue, spots the customers ready to buy, and hands the important chats to the team with a summary, so every lead ends up in one organised pipeline.',
+      'A single-page site for a luxury architecture and real-estate brand, presenting each villa as a piece of architecture rather than a listing: big imagery, slow motion, lots of space.',
     ],
     highlights: [
-      'Quotes only prices the owner approves; discounts, bulk orders and complaints go to a person',
-      'Every AI reply is checked on the server, capped at 12 per chat per hour',
-      'Tokens encrypted at rest (AES-256-GCM); webhooks verified with HMAC SHA-256',
+      'Scroll-scrubbed video hero: one 11 MB video replaced 600 frames (143 MB)',
+      'GSAP ScrollTrigger and Lenis smooth scrolling, with a loading screen',
+      'Custom cursor that changes colour with each section',
     ],
-    stack: ['AI assistant', 'Instagram', 'Web dashboard'],
-    live: 'https://ig-sales-assistant.vercel.app',
-    repo: null, // private repository
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'Lenis'],
+    live: 'https://meridian-project-ruby.vercel.app',
+    repo: 'https://github.com/meetlimbani87/Meridian-Project',
     images: [
-      '/projects/instasales-ai/home.jpg',
-      '/projects/instasales-ai/features.jpg',
-      '/projects/instasales-ai/how-it-works.jpg',
-      '/projects/instasales-ai/safety.jpg',
-    ], // the public landing page (its chats are the site's own demo data), not the logged-in dashboard
+      '/projects/meridian/villa-aurea.jpg',
+      '/projects/meridian/casa-marbella.jpg',
+      '/projects/meridian/the-olive-estate.jpg',
+      '/projects/meridian/smart-sanctuary.jpg',
+      '/projects/meridian/villa-solstice.jpg',
+      '/projects/meridian/botanical-pavilion.jpg',
+    ],
   },
   {
     title: 'Spring Auth App',
