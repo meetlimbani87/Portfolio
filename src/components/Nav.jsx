@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { getLenis } from '../lib/smoothScroll'
@@ -14,8 +15,8 @@ export default function Nav({ ready }) {
   const wash = useRef(null)
   const busy = useRef(false)
 
-  // Dark -> light: a sun rises from the button and its light floods the page. Light -> dark: a night sky with stars closes in.
-  // The theme itself flips while the wash covers the screen, so the swap is never seen as a jump.
+  // The new theme is revealed through a circle growing out of the button (View Transitions), with a faint glow riding the edge:
+  // warm for sunrise, cool for night. Browsers without View Transitions just switch.
   const toggleTheme = (e) => {
     if (busy.current) return
     const next = theme === 'dark' ? 'light' : 'dark'
@@ -24,23 +25,27 @@ export default function Nav({ ready }) {
       try { localStorage.setItem('theme', next) } catch { /* private mode */ }
       setTheme(next)
     }
-    const el = wash.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return apply()
-    busy.current = true
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || reduce) return apply()
     const r = e.currentTarget.getBoundingClientRect()
     const x = r.left + r.width / 2, y = r.top + r.height / 2
     const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40
-    el.className = `theme-wash is-${next}`
-    el.style.setProperty('--x', `${x}px`)
-    el.style.setProperty('--y', `${y}px`)
-    const rays = el.querySelector('.wash-rays')
-    gsap.timeline({ onComplete: () => { busy.current = false; gsap.set(el, { display: 'none' }) } })
-      .set(el, { display: 'block', opacity: 1, clipPath: `circle(0px at ${x}px ${y}px)` })
-      .set(rays, { rotation: 0, scale: 0.4, opacity: 0 })
-      .to(el, { clipPath: `circle(${reach}px at ${x}px ${y}px)`, duration: 0.85, ease: 'power2.in' })
-      .to(rays, { rotation: next === 'light' ? 70 : 0, scale: 1.6, opacity: next === 'light' ? 1 : 0, duration: 1.1, ease: 'power1.out' }, 0)
-      .add(apply, 0.85)
-      .to(el, { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, 0.9)
+    busy.current = true
+    const vt = document.startViewTransition(() => flushSync(apply))
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 1100, easing: 'cubic-bezier(.45,.05,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      )
+      const el = wash.current
+      if (el) {
+        el.className = `theme-wash is-${next}`
+        gsap.fromTo(el, { display: 'block', opacity: 0.9, clipPath: `circle(0px at ${x}px ${y}px)` },
+          { clipPath: `circle(${reach * 1.1}px at ${x}px ${y}px)`, opacity: 0, duration: 1.3, ease: 'power2.out', onComplete: () => gsap.set(el, { display: 'none' }) })
+        el.style.setProperty('--x', `${x}px`); el.style.setProperty('--y', `${y}px`)
+      }
+    })
+    vt.finished.finally(() => { busy.current = false })
   }
 
   // nav joins the intro after the hero text
@@ -120,8 +125,8 @@ export default function Nav({ ready }) {
         type="button" className="theme-toggle" onClick={toggleTheme} data-magnetic
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
       >
-        <svg className="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg>
-        <svg className="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        <span className="orb orb-moon" aria-hidden="true" />
+        <span className="orb orb-sun" aria-hidden="true" />
       </button>
       <button
         type="button" className="nav-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
@@ -131,7 +136,7 @@ export default function Nav({ ready }) {
       </button>
       </div>
       <div className="nav-progress" ref={bar} />
-      <div className="theme-wash" ref={wash} aria-hidden="true"><div className="wash-rays" /><div className="wash-core" /></div>
+      <div className="theme-wash" ref={wash} aria-hidden="true"></div>
 
       <div className="side-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
       <aside className="side-nav" id="side-nav" aria-hidden={!open} inert={!open}>
