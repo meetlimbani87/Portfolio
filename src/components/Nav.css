@@ -15,8 +15,34 @@
 /* burger + side drawer (mobile / tablet) */
 .nav-right { display: flex; align-items: center; gap: 1.6rem; position: relative; z-index: 3; }
 .theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); transition: border-color .3s, color .3s, transform .5s cubic-bezier(.2,.7,.2,1); }
-.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: rotate(25deg); }
+.theme-toggle { position: relative; }
+.theme-toggle svg { position: absolute; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+/* the icon shows the current mode: moon in dark, sun in light; they swap with a turn */
+.ico-sun { opacity: 0; transform: rotate(-90deg) scale(.3); }
+:root[data-theme='light'] .ico-sun { opacity: 1; transform: none; stroke: var(--accent); }
+:root[data-theme='light'] .ico-moon { opacity: 0; transform: rotate(90deg) scale(.3); }
+:root[data-theme='light'] .theme-toggle { border-color: rgba(var(--accent-rgb), .5); }
+
+/* the full-screen wash that plays while the theme flips */
+.theme-wash { display: none; position: fixed; inset: 0; z-index: 400; pointer-events: none; overflow: hidden; }
+.theme-wash.is-light { background: radial-gradient(circle at var(--x) var(--y), #fffdf2 0, #ffeaa0 18%, #ffc857 42%, #ffb36b 100%); }
+.theme-wash.is-dark { background: radial-gradient(circle at var(--x) var(--y), #1b2340 0, #0d1222 45%, #05060c 100%); }
+.wash-core { position: absolute; left: var(--x); top: var(--y); width: 26vmin; height: 26vmin; margin: -13vmin 0 0 -13vmin; border-radius: 50%; }
+.is-light .wash-core { background: radial-gradient(circle, #fff 0, #fff7c8 35%, rgba(255,230,140,0) 70%); box-shadow: 0 0 12vmin 6vmin rgba(255,240,170,.8); }
+.is-dark .wash-core { background: radial-gradient(circle at 35% 35%, #fff 0, #e8ecff 40%, #aab4d8 70%, transparent 71%); width: 9vmin; height: 9vmin; margin: -4.5vmin 0 0 -4.5vmin; box-shadow: 0 0 6vmin 1vmin rgba(180,195,255,.35); }
+.wash-rays {
+  position: absolute; left: var(--x); top: var(--y); width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.55) 0deg 4deg, rgba(255,255,255,0) 4deg 14deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, transparent 40%); mask-image: radial-gradient(circle, #000 0, transparent 40%);
+  mix-blend-mode: soft-light;
+}
+.is-dark .wash-rays { display: none; }
+.is-dark::after {
+  content: ''; position: absolute; inset: 0; opacity: .9;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 33% 68%, #fff, transparent), radial-gradient(2px 2px at 58% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 76% 52%, #fff, transparent), radial-gradient(1.5px 1.5px at 90% 80%, #fff, transparent), radial-gradient(1px 1px at 45% 90%, #fff, transparent), radial-gradient(1.5px 1.5px at 68% 36%, #fff, transparent), radial-gradient(1px 1px at 22% 82%, #fff, transparent);
+}
 
 .nav-toggle, .side-nav, .side-backdrop { display: none; }
 

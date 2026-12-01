@@ -19,15 +19,20 @@
 /* light theme: same layout, inverted palette. The 3D stage swaps its lime glow for blue in code (lib/palette.js); the brass rings stay brass */
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f3ef;
-  --fg: #14141a;
-  --bg-rgb: 244, 243, 239;
-  --fg-rgb: 20, 20, 26;
-  --surface: #e9e7e0;
-  --muted: #5d5d66;
-  --accent: #3f63c4;
-  --accent-rgb: 63, 99, 196;
+  --bg: #fffaf0;
+  --fg: #1d1510;
+  --bg-rgb: 255, 250, 240;
+  --fg-rgb: 29, 21, 16;
+  --surface: #f7ebd4;
+  --muted: #6f6254;
+  --accent: #e0560c;
+  --accent-rgb: 224, 86, 12;
   --on-accent: #fff;
+}
+/* sunlight: a soft warm glow from the top-right corner of the page */
+:root[data-theme='light'] body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60vmax 50vmax at 100% 0%, rgba(255, 214, 120, .55), rgba(255, 214, 120, 0) 70%), radial-gradient(50vmax 40vmax at 0% 100%, rgba(255, 190, 150, .25), rgba(255, 190, 150, 0) 70%);
 }
 :root[data-theme='light'] ::selection { color: #fff; }
 body, .section, .skill-card { transition: background-color .4s, color .4s; }
